@@ -56,8 +56,12 @@ register_date_utils_tools(app, active_data_source)
 register_analysis_tools(app, active_data_source)
 
 # --- Main Execution Block ---
-if __name__ == "__main__":
+def main():
     logger.info(
         f"Starting A-Share MCP Server via stdio... Today is {current_date}")
     # Run the server using stdio transport, suitable for MCP Hosts like Claude Desktop
     app.run(transport='stdio')
+
+if __name__ == "__main__":
+if __name__ == "__main__":
+    main()
