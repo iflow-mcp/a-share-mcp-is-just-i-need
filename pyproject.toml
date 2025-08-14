@@ -1,3 +1,8 @@
+## Here's my code: 
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "iflow-mcp_a-share-mcp"
 version = "0.1.0"
@@ -7,7 +12,7 @@ requires-python = ">=3.12"
 dependencies = [
     "baostock>=0.8.9",
     "httpx>=0.28.1",
-    "mcp[cli]>=1.2.0",
+    "mcp[cli]>=1.2.0, <1.10.1",
     "pandas>=2.2.3",
     "annotated-types>=0.7.0",
     "anyio>=4.9.0",
@@ -42,6 +47,12 @@ dependencies = [
     "uvicorn>=0.34.2",
 ]
 
-
 [project.scripts]
 a-share-mcp = "mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "mcp_server"]
+
+[tool.setuptools]
+py-modules = ["mcp_server"]

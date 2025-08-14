@@ -63,5 +63,4 @@ def main():
     app.run(transport='stdio')
 
 if __name__ == "__main__":
-if __name__ == "__main__":
     main()
